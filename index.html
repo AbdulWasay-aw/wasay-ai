@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b14" />
+  <meta name="description" content="Wasay AI — your personal AI workspace." />
+  <title>Wasay AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span>W</span></div>
+        <div><div class="brand-name">wasay<span>ai</span></div><div class="brand-caption">YOUR AI WORKSPACE</div></div>
+      </div>
+      <button class="new-chat" id="newChat"><span>＋</span> New conversation <kbd>⌘ K</kbd></button>
+      <div class="side-label">YOUR SPACE</div>
+      <div class="history" id="history"><div class="empty-history">Your conversations will appear here.</div></div>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-icon">✦</div><div><strong>Starter workspace</strong><small>Connected to your AI provider</small></div><span class="status-dot"></span></div>
+        <div class="profile"><div class="avatar">W</div><div><strong>Wasay</strong><small>Personal workspace</small></div><button id="clearHistory" title="Clear all chats">⋯</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>New chat</strong></div>
+        <div class="top-actions"><span class="connection"><i></i> AI workspace</span><button class="icon-button" id="themeToggle" title="Toggle theme">◐</button></div>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="spark">✦</span> A LITTLE MORE POSSIBLE</div>
+          <h1>Ideas start here.<br><span>Let's make them happen.</span></h1>
+          <p class="welcome-copy">I'm Wasay AI. Ask me anything, work through an idea, or just get started.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain a difficult topic in simple words."><span class="suggestion-icon violet">✳</span><span><b>Learn something</b><small>Break down a difficult topic</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me brainstorm a creative project."><span class="suggestion-icon blue">◇</span><span><b>Explore ideas</b><small>Brainstorm something new</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me write a clear, polished message."><span class="suggestion-icon pink">✎</span><span><b>Write better</b><small>Turn thoughts into words</small></span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion" data-prompt="Help me understand and fix this code."><span class="suggestion-icon amber">{ }</span><span><b>Build something</b><small>Think through code and logic</small></span><span class="suggestion-arrow">↗</span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Message Wasay AI..." aria-label="Message Wasay AI"></textarea>
+          <div class="composer-tools"><div class="composer-hint"><span>↵</span> to send · Shift + ↵ for new line</div><div class="composer-right"><select id="modelSelect" aria-label="AI model"><option value="Qwen/Qwen2.5-7B-Instruct">Qwen 2.5 · 7B</option><option value="meta-llama/Llama-3.1-8B-Instruct">Llama 3.1 · 8B</option></select><button id="sendButton" class="send-button" aria-label="Send message">↑</button></div></div>
+        </div>
+        <div class="disclaimer">Wasay AI can make mistakes. Check important information. <span>Built for curiosity.</span></div>
+      </footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
